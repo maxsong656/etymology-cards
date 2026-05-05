@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词根词缀 - 英语词根学习工具</title>
+<style>
+  :root {
+    --bg-primary: #0d1b2a;
+    --bg-secondary: #1b263b;
+    --bg-card: #162032;
+    --text-primary: #e0e1dd;
+    --text-secondary: #778da9;
+    --accent: #c9a227;
+    --accent-hover: #d4af37;
+    --success: #52b788;
+    --warning: #e9c46a;
+    --danger: #e76f51;
+    --border: #2a3b55;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .header-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  /* Progress Bar */
+  .progress-section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  .progress-bar-container {
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .progress-value {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--bg-primary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-stats {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 0.8rem;
+  }
+
+  .progress-stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+  }
+
+  .progress-stat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* Search & Filter */
+  .controls {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    padding: 0 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box input::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 12px 18px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* Cards Container */
+  .cards-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+
+  /* Root Card */
+  .root-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .root-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+
+  .root-card.hidden-card {
+    display: none;
+  }
+
+  .root-header {
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .root-status {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+  }
+
+  .root-status.status-unstarted {
+    background: var(--bg-secondary);
+    border-color: var(--text-secondary);
+    color: var(--text-secondary);
+  }
+
+  .root-status.status-reviewing {
+    background: rgba(233, 196, 106, 0.15);
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+
+  .root-status.status-learned {
+    background: rgba(82, 183, 136, 0.15);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .root-status:hover {
+    transform: scale(1.1);
+  }
+
+  .root-info {
+    flex: 1;
+  }
+
+  .root-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+
+  .root-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .root-phonetic {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .root-meaning {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .root-origin {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .root-toggle {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+  }
+
+  .root-card.expanded .root-toggle {
+    transform: rotate(180deg);
+  }
+
+  /* Expanded Content */
+  .root-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .root-card.expanded .root-content {
+    max-height: 2000px;
+  }
+
+  .root-content-inner {
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .memory-tip {
+    background: rgba(201, 162, 39, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+  }
+
+  .memory-tip-label {
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 4px;
+  }
+
+  .derivatives-title {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 20px 0 12px;
+  }
+
+  /* Derivative Word */
+  .derivative {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+
+  .derivative-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .derivative-word {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+  }
+
+  .derivative-phonetic {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .speak-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    margin-left: auto;
+  }
+
+  .speak-btn:hover {
+    background: rgba(201, 162, 39, 0.15);
+  }
+
+  .derivative-meaning {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .derivative-breakdown {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    line-height: 1.8;
+  }
+
+  .root-highlight {
+    color: var(--accent);
+    font-weight: bold;
+    background: rgba(201, 162, 39, 0.1);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .derivative-example {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 10px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .derivative-example-en {
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .derivative-example-cn {
+    color: var(--text-secondary);
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+  }
+
+  .empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  /* Welcome Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
+
+  .modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.show .modal {
+    transform: translateY(0);
+  }
+
+  .modal-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .modal h2 {
+    font-family: Georgia, serif;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .modal p {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .modal-btn {
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: var(--accent);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .modal-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  /* Accent selector */
+  .accent-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+
+  .accent-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .accent-toggle {
+    display: flex;
+    background: var(--bg-primary);
+    border-radius: 20px;
+    padding: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .accent-option {
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    border: none;
+    background: none;
+  }
+
+  .accent-option.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    font-weight: bold;
+  }
+
+  /* Animations */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .status-changed {
+    animation: pulse 0.3s ease;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.4rem; }
+    .root-name { font-size: 1.3rem; }
+    .controls { flex-direction: column; }
+    .filter-buttons { width: 100%; }
+    .filter-btn { flex: 1; text-align: center; }
+    .accent-selector { margin: 8px 0 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Welcome Modal -->
+<div class="modal-overlay" id="welcomeModal">
+  <div class="modal">
+    <div class="modal-icon">📖</div>
+    <h2>欢迎来到词根词缀</h2>
+    <p>用"词根 = 规律"的方式取代死记硬背</p>
+    <p style="font-size: 0.85rem;">点击词根卡片展开派生词，点击圆圈标记学习进度</p>
+    <button class="modal-btn" onclick="dismissWelcome()">开始学习</button>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-content">
+    <h1>词根词缀</h1>
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="header-subtitle">英语词根学习工具</span>
+      <div class="accent-selector">
+        <span class="accent-label">发音:</span>
+        <div class="accent-toggle">
+          <button class="accent-option active" data-accent="en-US" onclick="setAccent('en-US')">美音</button>
+          <button class="accent-option" data-accent="en-GB" onclick="setAccent('en-GB')">英音</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Progress -->
+<div class="progress-section">
+  <div class="progress-bar-container">
+    <div class="progress-header">
+      <span class="progress-label">学习进度</span>
+      <span class="progress-value" id="progressValue">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div class="progress-stats">
+      <div class="progress-stat">
+        <div class="progress-stat-dot" style="background: var(--success)"></div>
+        <span id="statLearned">已学习: 0</span>
+      </div>
+      <div class="progress-stat">
+        <div class="progress-stat-dot" style="background: var(--warning)"></div>
+        <span id="statReviewing">复习中: 0</span>
+      </div>
+      <div class="progress-stat">
+        <div class="progress-stat-dot" style="background: var(--text-secondary)"></div>
+        <span id="statUnstarted">未开始: 10</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜索词根..." oninput="handleSearch()">
+  </div>
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+    <button class="filter-btn" data-filter="unstarted" onclick="setFilter('unstarted')">未学习</button>
+    <button class="filter-btn" data-filter="reviewing" onclick="setFilter('reviewing')">复习中</button>
+    <button class="filter-btn" data-filter="learned" onclick="setFilter('learned')">已掌握</button>
+  </div>
+</div>
+
+<!-- Cards -->
+<div class="cards-container" id="cardsContainer"></div>
+
+<script>
+// ==================== 数据 ====================
+const rootsData = [
+  {
+    root: "port",
+    phonetic: "/pɔːrt/",
+    meaning: "携带、运输",
+    origin: "来自拉丁语 portare",
+    memoryTip: "port = 搬运，想象港口 port 装卸货物",
+    derivatives: [
+      { word: "transport", phonetic: "/trænˈspɔːrt/", meaning: "运输；交通工具", breakdown: "<span class='root-highlight'>trans</span>（跨越）+ <span class='root-highlight'>port</span>（携带）= 从一个地方带到另一个地方", example: { en: "The goods will be transported by ship.", cn: "这些货物将通过船舶运输。" } },
+      { word: "export", phonetic: "/ˈekspɔːrt/", meaning: "出口；输出", breakdown: "<span class='root-highlight'>ex</span>（向外）+ <span class='root-highlight'>port</span>（携带）= 向外运送", example: { en: "China exports electronics to many countries.", cn: "中国向许多国家出口电子产品。" } },
+      { word: "import", phonetic: "/ˈɪmpɔːrt/", meaning: "进口；输入", breakdown: "<span class='root-highlight'>im</span>（向内）+ <span class='root-highlight'>port</span>（携带）= 向内运送", example: { en: "We import coffee beans from Brazil.", cn: "我们从巴西进口咖啡豆。" } },
+      { word: "portable", phonetic: "/ˈpɔːrtəbl/", meaning: "便携的；手提的", breakdown: "<span class='root-highlight'>port</span>（携带）+ <span class='root-highlight'>able</span>（能够）= 能够携带的", example: { en: "This is a portable charger for your phone.", cn: "这是一个手机便携式充电器。" } },
+      { word: "report", phonetic: "/rɪˈpɔːrt/", meaning: "报告；报道", breakdown: "<span class='root-highlight'>re</span>（回）+ <span class='root-highlight'>port</span>（携带）= 把信息带回来", example: { en: "She will report the findings tomorrow.", cn: "她明天将报告调查结果。" } },
+      { word: "support", phonetic: "/səˈpɔːrt/", meaning: "支持；支撑", breakdown: "<span class='root-highlight'>sup</span>（下）+ <span class='root-highlight'>port</span>（携带）= 从下面托住", example: { en: "The pillars support the roof.", cn: "柱子支撑着屋顶。" } },
+      { word: "opportunity", phonetic: "/ˌɑːpərˈtuːnəti/", meaning: "机会；时机", breakdown: "<span class='root-highlight'>ob</span>（朝向）+ <span class='root-highlight'>port</span>（港口）= 风向有利于入港的时机", example: { en: "Don't miss this opportunity.", cn: "不要错过这个机会。" } }
+    ]
+  },
+  {
+    root: "vis / vid",
+    phonetic: "/vɪz/ /vɪd/",
+    meaning: "看见",
+    origin: "来自拉丁语 videre",
+    memoryTip: 'vis = 看，想象 visible（可见的）就是"能看见的"',
+    derivatives: [
+      { word: "visible", phonetic: "/ˈvɪzəbl/", meaning: "可见的；明显的", breakdown: "<span class='root-highlight'>vis</span>（看）+ <span class='root-highlight'>ible</span>（能够）= 能够看见的", example: { en: "The stars are visible tonight.", cn: "今晚星星清晰可见。" } },
+      { word: "vision", phonetic: "/ˈvɪʒn/", meaning: "视力；愿景", breakdown: "<span class='root-highlight'>vis</span>（看）+ <span class='root-highlight'>ion</span>（名词）= 看到的东西", example: { en: "He has a clear vision for the company.", cn: "他对公司有清晰的愿景。" } },
+      { word: "visit", phonetic: "/ˈvɪzɪt/", meaning: "参观；访问", breakdown: "<span class='root-highlight'>vis</span>（看）+ <span class='root-highlight'>it</span>（去）= 去看", example: { en: "We plan to visit Paris next summer.", cn: "我们计划明年夏天去巴黎旅游。" } },
+      { word: "evident", phonetic: "/ˈevɪdənt/", meaning: "明显的；清楚的", breakdown: "<span class='root-highlight'>e</span>（出）+ <span class='root-highlight'>vid</span>（看）+ <span class='root-highlight'>ent</span>（的）= 能够看出来的", example: { en: "It is evident that she is talented.", cn: "很明显她很有天赋。" } },
+      { word: "provide", phonetic: "/prəˈvaɪd/", meaning: "提供；供应", breakdown: "<span class='root-highlight'>pro</span>（向前）+ <span class='root-highlight'>vid</span>（看）= 提前看到需求并准备", example: { en: "The hotel provides free breakfast.", cn: "这家酒店提供免费早餐。" } },
+      { word: "television", phonetic: "/ˈtelɪvɪʒn/", meaning: "电视", breakdown: "<span class='root-highlight'>tele</span>（远）+ <span class='root-highlight'>vis</span>（看）+ <span class='root-highlight'>ion</span> = 从远处看", example: { en: "They watched the news on television.", cn: "他们在电视上看了新闻。" } },
+      { word: "supervise", phonetic: "/ˈsuːpərvaɪz/", meaning: "监督；管理", breakdown: "<span class='root-highlight'>super</span>（上面）+ <span class='root-highlight'>vise</span>（看）= 从上面看着", example: { en: "She supervises a team of ten people.", cn: "她管理着一个十人团队。" } }
+    ]
+  },
+  {
+    root: "dict",
+    phonetic: "/dɪkt/",
+    meaning: "说、命令",
+    origin: "来自拉丁语 dicere",
+    memoryTip: 'dict = 说，dictionary（字典）就是"说词义的书"',
+    derivatives: [
+      { word: "dictionary", phonetic: "/ˈdɪkʃəneri/", meaning: "字典；词典", breakdown: "<span class='root-highlight'>dict</span>（说）+ <span class='root-highlight'>ion</span> + <span class='root-highlight'>ary</span> = 解释词义的书", example: { en: "Look it up in the dictionary.", cn: "在字典里查一下。" } },
+      { word: "predict", phonetic: "/prɪˈdɪkt/", meaning: "预测；预言", breakdown: "<span class='root-highlight'>pre</span>（预先）+ <span class='root-highlight'>dict</span>（说）= 提前说出", example: { en: "It's hard to predict the weather.", cn: "天气很难预测。" } },
+      { word: "contradict", phonetic: "/ˌkɑːntrəˈdɪkt/", meaning: "反驳；与...矛盾", breakdown: "<span class='root-highlight'>contra</span>（反对）+ <span class='root-highlight'>dict</span>（说）= 反着说", example: { en: "The evidence contradicts his story.", cn: "证据与他的说法矛盾。" } },
+      { word: "dictate", phonetic: "/ˈdɪkteɪt/", meaning: "口述；命令", breakdown: "<span class='root-highlight'>dict</span>（说）+ <span class='root-highlight'>ate</span> = 说出来", example: { en: "The manager dictated a letter to his assistant.", cn: "经理向助理口授了一封信。" } },
+      { word: "verdict", phonetic: "/ˈvɜːrdɪkt/", meaning: "裁决； verdict", breakdown: "<span class='root-highlight'>ver</span>（真实）+ <span class='root-highlight'>dict</span>（说）= 说出真实情况", example: { en: "The jury reached a guilty verdict.", cn: "陪审团做出了有罪的裁决。" } },
+      { word: "addict", phonetic: "/ˈædɪkt/", meaning: "上瘾的人", breakdown: "<span class='root-highlight'>ad</span>（向）+ <span class='root-highlight'>dict</span>（说）= 被宣判归属...的人", example: { en: "He is a recovering drug addict.", cn: "他是一个正在康复的吸毒者。" } },
+      { word: "benediction", phonetic: "/ˌbenɪˈdɪkʃn/", meaning: "祝福；赐福", breakdown: "<span class='root-highlight'>bene</span>（好）+ <span class='root-highlight'>dict</span>（说）+ <span class='root-highlight'>ion</span> = 说好话", example: { en: "The priest gave the benediction.", cn: "神父给予了祝福。" } }
+    ]
+  },
+  {
+    root: "duct / duc",
+    phonetic: "/dʌkt/ /djuːk/",
+    meaning: "引导、带领",
+    origin: "来自拉丁语 ducere",
+    memoryTip: 'duc = 引导，educate（教育）就是"引导出来"e-duc-ate',
+    derivatives: [
+      { word: "educate", phonetic: "/ˈedʒukeɪt/", meaning: "教育；培养", breakdown: "<span class='root-highlight'>e</span>（出）+ <span class='root-highlight'>duc</span>（引导）+ <span class='root-highlight'>ate</span> = 引导出来（潜能）", example: { en: "Schools educate children for the future.", cn: "学校为孩子们的未来而教育他们。" } },
+      { word: "introduce", phonetic: "/ˌɪntrəˈduːs/", meaning: "介绍；引入", breakdown: "<span class='root-highlight'>intro</span>（向内）+ <span class='root-highlight'>duce</span>（引导）= 引进来", example: { en: "Let me introduce you to my friend.", cn: "让我把你介绍给我的朋友。" } },
+      { word: "produce", phonetic: "/prəˈduːs/", meaning: "生产；制造", breakdown: "<span class='root-highlight'>pro</span>（向前）+ <span class='root-highlight'>duce</span>（引导）= 向前引导出来", example: { en: "This factory produces electronic parts.", cn: "这家工厂生产电子零件。" } },
+      { word: "reduce", phonetic: "/rɪˈduːs/", meaning: "减少；降低", breakdown: "<span class='root-highlight'>re</span>（回）+ <span class='root-highlight'>duce</span>（引导）= 往回引", example: { en: "We need to reduce waste.", cn: "我们需要减少浪费。" } },
+      { word: "conduct", phonetic: "/ˈkɑːndʌkt/", meaning: "引导；行为；传导", breakdown: "<span class='root-highlight'>con</span>（一起）+ <span class='root-highlight'>duct</span>（引导）= 一起引导", example: { en: "She conducts the orchestra.", cn: "她指挥着管弦乐队。" } },
+      { word: "deduct", phonetic: "/dɪˈdʌkt/", meaning: "扣除；减去", breakdown: "<span class='root-highlight'>de</span>（向下）+ <span class='root-highlight'>duct</span>（引导）= 往下引走", example: { en: "Tax will be deducted from your salary.", cn: "税款将从你的工资中扣除。" } },
+      { word: "induce", phonetic: "/ɪnˈduːs/", meaning: "诱导；引起", breakdown: "<span class='root-highlight'>in</span>（向内）+ <span class='root-highlight'>duce</span>（引导）= 引进去", example: { en: "The medicine may induce drowsiness.", cn: "这种药可能会引起嗜睡。" } }
+    ]
+  },
+  {
+    root: "scrib / script",
+    phonetic: "/skrɪb/ /skrɪpt/",
+    meaning: "写",
+    origin: "来自拉丁语 scribere",
+    memoryTip: 'scrib = 写，script（剧本）就是"写下来的东西"',
+    derivatives: [
+      { word: "describe", phonetic: "/dɪˈskraɪb/", meaning: "描述；描写", breakdown: "<span class='root-highlight'>de</span>（下）+ <span class='root-highlight'>scribe</span>（写）= 写下来", example: { en: "Can you describe what happened?", cn: "你能描述一下发生了什么吗？" } },
+      { word: "prescribe", phonetic: "/prɪˈskraɪb/", meaning: "开处方；规定", breakdown: "<span class='root-highlight'>pre</span>（预先）+ <span class='root-highlight'>scribe</span>（写）= 提前写好", example: { en: "The doctor prescribed some medicine.", cn: "医生开了一些药。" } },
+      { word: "subscribe", phonetic: "/səbˈskraɪb/", meaning: "订阅；签署", breakdown: "<span class='root-highlight'>sub</span>（下）+ <span class='root-highlight'>scribe</span>（写）= 在下方签名", example: { en: "I subscribe to several newsletters.", cn: "我订阅了几份通讯。" } },
+      { word: "manuscript", phonetic: "/ˈmænjuskrɪpt/", meaning: "手稿；原稿", breakdown: "<span class='root-highlight'>manu</span>（手）+ <span class='root-highlight'>script</span>（写）= 手写稿", example: { en: "The author submitted his manuscript.", cn: "作者提交了他的手稿。" } },
+      { word: "inscription", phonetic: "/ɪnˈskrɪpʃn/", meaning: "铭文；题词", breakdown: "<span class='root-highlight'>in</span>（向内）+ <span class='root-highlight'>script</span>（写）+ <span class='root-highlight'>ion</span> = 写进去的东西", example: { en: "The ring has an inscription inside.", cn: "戒指里面刻有铭文。" } },
+      { word: "transcribe", phonetic: "/trænˈskraɪb/", meaning: "转录；抄写", breakdown: "<span class='root-highlight'>trans</span>（跨越）+ <span class='root-highlight'>scribe</span>（写）= 从一种形式写到另一种", example: { en: "She transcribed the interview recording.", cn: "她将采访录音转录成文字。" } },
+      { word: "script", phonetic: "/skrɪpt/", meaning: "剧本；脚本", breakdown: "<span class='root-highlight'>script</span>（写）= 写下来的文字", example: { en: "The actor forgot his lines in the script.", cn: "演员忘记了剧本里的台词。" } }
+    ]
+  },
+  {
+    root: "spec / spect",
+    phonetic: "/spɛk/ /spɛkt/",
+    meaning: "看、观察",
+    origin: "来自拉丁语 specere",
+    memoryTip: 'spect = 看，spectator（观众）就是"看的人"',
+    derivatives: [
+      { word: "inspect", phonetic: "/ɪnˈspekt/", meaning: "检查；视察", breakdown: "<span class='root-highlight'>in</span>（向内）+ <span class='root-highlight'>spect</span>（看）= 向里看", example: { en: "The health officer inspected the kitchen.", cn: "卫生官员检查了厨房。" } },
+      { word: "respect", phonetic: "/rɪˈspekt/", meaning: "尊重；敬意", breakdown: "<span class='root-highlight'>re</span>（回）+ <span class='root-highlight'>spect</span>（看）= 回头看（重视）", example: { en: "We should respect our elders.", cn: "我们应该尊敬长辈。" } },
+      { word: "suspect", phonetic: "/səˈspekt/", meaning: "怀疑；嫌疑犯", breakdown: "<span class='root-highlight'>su</span>（下）+ <span class='root-highlight'>spect</span>（看）= 从下面偷偷看", example: { en: "The police suspect him of theft.", cn: "警方怀疑他偷窃。" } },
+      { word: "prospect", phonetic: "/ˈprɑːspekt/", meaning: "前景；可能性", breakdown: "<span class='root-highlight'>pro</span>（向前）+ <span class='root-highlight'>spect</span>（看）= 向前看", example: { en: "The job has good prospects for promotion.", cn: "这份工作有很好的晋升前景。" } },
+      { word: "spectacle", phonetic: "/ˈspektəkl/", meaning: "景象；奇观；眼镜", breakdown: "<span class='root-highlight'>spect</span>（看）+ <span class='root-highlight'>acle</span> = 供人看的东西", example: { en: "The fireworks were a magnificent spectacle.", cn: "烟花是一场壮观的景象。" } },
+      { word: "aspect", phonetic: "/ˈæspekt/", meaning: "方面；外观", breakdown: "<span class='root-highlight'>a</span>（朝向）+ <span class='root-highlight'>spect</span>（看）= 看过去的样子", example: { en: "We need to consider every aspect of the problem.", cn: "我们需要考虑问题的每一个方面。" } },
+      { word: "spectrum", phonetic: "/ˈspektrəm/", meaning: "光谱；范围", breakdown: "<span class='root-highlight'>spect</span>（看）+ <span class='root-highlight'>rum</span> = 能看到的光的范围", example: { en: "The colors formed a beautiful spectrum.", cn: "这些颜色形成了美丽的光谱。" } }
+    ]
+  },
+  {
+    root: "aud",
+    phonetic: "/ɔːd/",
+    meaning: "听",
+    origin: "来自拉丁语 audire",
+    memoryTip: 'aud = 听，audio（音频）就是"听的"',
+    derivatives: [
+      { word: "audio", phonetic: "/ˈɔːdioʊ/", meaning: "音频；声音的", breakdown: "<span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>io</span> = 听的", example: { en: "The audio quality is excellent.", cn: "音质非常好。" } },
+      { word: "audience", phonetic: "/ˈɔːdiəns/", meaning: "观众；听众", breakdown: "<span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>ience</span> = 听的人", example: { en: "The audience applauded loudly.", cn: "观众热烈鼓掌。" } },
+      { word: "audit", phonetic: "/ˈɔːdɪt/", meaning: "审计；旁听", breakdown: "<span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>it</span> = 听（账目汇报）", example: { en: "The company will be audited next month.", cn: "公司下个月将被审计。" } },
+      { word: "audible", phonetic: "/ˈɔːdəbl/", meaning: "听得见的", breakdown: "<span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>ible</span>（能够）= 能够听到的", example: { en: "Her voice was barely audible.", cn: "她的声音几乎听不见。" } },
+      { word: "auditorium", phonetic: "/ˌɔːdɪˈtɔːriəm/", meaning: "礼堂；观众席", breakdown: "<span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>itorium</span>（场所）= 听讲的场所", example: { en: "The lecture will be held in the auditorium.", cn: "讲座将在礼堂举行。" } },
+      { word: "inaudible", phonetic: "/ɪnˈɔːdəbl/", meaning: "听不见的", breakdown: "<span class='root-highlight'>in</span>（不）+ <span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>ible</span> = 不能听到的", example: { en: "His whisper was inaudible.", cn: "他的低语听不见。" } },
+      { word: "audition", phonetic: "/ɔːˈdɪʃn/", meaning: "试镜；试听", breakdown: "<span class='root-highlight'>aud</span>（听）+ <span class='root-highlight'>ition</span> = 让人听（表演）", example: { en: "She has an audition for the play tomorrow.", cn: "她明天有一个戏剧试镜。" } }
+    ]
+  },
+  {
+    root: "mit / miss",
+    phonetic: "/mɪt/ /mɪs/",
+    meaning: "发送、派遣",
+    origin: "来自拉丁语 mittere",
+    memoryTip: 'mit = 发送，mission（任务）就是"被派遣出去的事"',
+    derivatives: [
+      { word: "transmit", phonetic: "/trænzˈmɪt/", meaning: "传输；传播", breakdown: "<span class='root-highlight'>trans</span>（跨越）+ <span class='root-highlight'>mit</span>（发送）= 跨距离发送", example: { en: "The station transmits 24 hours a day.", cn: "这家电台全天24小时广播。" } },
+      { word: "mission", phonetic: "/ˈmɪʃn/", meaning: "任务；使命", breakdown: "<span class='root-highlight'>miss</span>（发送）+ <span class='root-highlight'>ion</span> = 被派遣的任务", example: { en: "The team completed their mission successfully.", cn: "团队成功完成了任务。" } },
+      { word: "emit", phonetic: "/iˈmɪt/", meaning: "发出；排放", breakdown: "<span class='root-highlight'>e</span>（向外）+ <span class='root-highlight'>mit</span>（发送）= 发出去", example: { en: "The factory emits harmful gases.", cn: "这家工厂排放有害气体。" } },
+      { word: "admit", phonetic: "/ədˈmɪt/", meaning: "承认；准许进入", breakdown: "<span class='root-highlight'>ad</span>（向）+ <span class='root-highlight'>mit</span>（发送）= 允许进入", example: { en: "He admitted his mistake.", cn: "他承认了自己的错误。" } },
+      { word: "dismiss", phonetic: "/dɪsˈmɪs/", meaning: "解散；解雇", breakdown: "<span class='root-highlight'>dis</span>（分开）+ <span class='root-highlight'>miss</span>（发送）= 打发走", example: { en: "The teacher dismissed the class early.", cn: "老师提前下课了。" } },
+      { word: "submit", phonetic: "/səbˈmɪt/", meaning: "提交；屈服", breakdown: "<span class='root-highlight'>sub</span>（下）+ <span class='root-highlight'>mit</span>（发送）= 从下面送上去", example: { en: "Please submit your application by Friday.", cn: "请在周五前提交你的申请。" } },
+      { word: "compromise", phonetic: "/ˈkɑːmprəmaɪz/", meaning: "妥协；折中", breakdown: "<span class='root-highlight'>com</span>（一起）+ <span class='root-highlight'>pro</span>（向前）+ <span class='root-highlight'>mise</span>（发送）= 互相让步", example: { en: "We reached a compromise.", cn: "我们达成了妥协。" } }
+    ]
+  },
+  {
+    root: "rupt",
+    phonetic: "/rʌpt/",
+    meaning: "破裂、断裂",
+    origin: "来自拉丁语 rumpere",
+    memoryTip: 'rupt = 破，interrupt（打断）就是"在中间破入"',
+    derivatives: [
+      { word: "interrupt", phonetic: "/ˌɪntəˈrʌpt/", meaning: "打断；中断", breakdown: "<span class='root-highlight'>inter</span>（中间）+ <span class='root-highlight'>rupt</span>（破）= 在中间破入", example: { en: "Please don't interrupt while I'm speaking.", cn: "我说话时请不要打断。" } },
+      { word: "bankrupt", phonetic: "/ˈbæŋkrʌpt/", meaning: "破产的", breakdown: "<span class='root-highlight'>bank</span>（银行）+ <span class='root-highlight'>rupt</span>（破）= 银行破了", example: { en: "The company went bankrupt last year.", cn: "这家公司去年破产了。" } },
+      { word: "erupt", phonetic: "/ɪˈrʌpt/", meaning: "爆发；喷发", breakdown: "<span class='root-highlight'>e</span>（向外）+ <span class='root-highlight'>rupt</span>（破）= 破出来", example: { en: "The volcano could erupt at any time.", cn: "这座火山随时可能喷发。" } },
+      { word: "disrupt", phonetic: "/dɪsˈrʌpt/", meaning: "扰乱；使中断", breakdown: "<span class='root-highlight'>dis</span>（分开）+ <span class='root-highlight'>rupt</span>（破）= 破开", example: { en: "The storm disrupted power supplies.", cn: "暴风雨中断了电力供应。" } },
+      { word: "corrupt", phonetic: "/kəˈrʌpt/", meaning: "腐败的；堕落的", breakdown: "<span class='root-highlight'>cor</span>（完全）+ <span class='root-highlight'>rupt</span>（破）= 完全败坏", example: { en: "The corrupt official was arrested.", cn: "那位腐败的官员被逮捕了。" } },
+      { word: "abrupt", phonetic: "/əˈbrʌpt/", meaning: "突然的；唐突的", breakdown: "<span class='root-highlight'>ab</span>（离开）+ <span class='root-highlight'>rupt</span>（破）= 突然断开", example: { en: "The car came to an abrupt stop.", cn: "汽车突然停了下来。" } },
+      { word: "rupture", phonetic: "/ˈrʌptʃər/", meaning: "破裂；断裂", breakdown: "<span class='root-highlight'>rupt</span>（破）+ <span class='root-highlight'>ure</span> = 破裂的状态", example: { en: "The rupture of the pipe caused flooding.", cn: "管道破裂导致了洪水。" } }
+    ]
+  },
+  {
+    root: "struct",
+    phonetic: "/strʌkt/",
+    meaning: "建造、构建",
+    origin: "来自拉丁语 struere",
+    memoryTip: 'struct = 建造，structure（结构）就是"建造出来的框架"',
+    derivatives: [
+      { word: "structure", phonetic: "/ˈstrʌktʃər/", meaning: "结构；建筑物", breakdown: "<span class='root-highlight'>struct</span>（建造）+ <span class='root-highlight'>ure</span> = 建造出来的东西", example: { en: "The building has a steel structure.", cn: "这座建筑有钢结构。" } },
+      { word: "construct", phonetic: "/kənˈstrʌkt/", meaning: "建造；构造", breakdown: "<span class='root-highlight'>con</span>（一起）+ <span class='root-highlight'>struct</span>（建造）= 一起建造", example: { en: "They plan to construct a new bridge.", cn: "他们计划建造一座新桥。" } },
+      { word: "destroy", phonetic: "/dɪˈstrɔɪ/", meaning: "破坏；毁坏", breakdown: "<span class='root-highlight'>de</span>（向下）+ <span class='root-highlight'>stroy</span>（struct变体，建造）= 把建造的东西弄倒", example: { en: "The fire destroyed the old building.", cn: "大火烧毁了那座老建筑。" } },
+      { word: "instruct", phonetic: "/ɪnˈstrʌkt/", meaning: "指导；教导", breakdown: "<span class='root-highlight'>in</span>（向内）+ <span class='root-highlight'>struct</span>（建造）= 在内心建造（知识）", example: { en: "She instructs students in mathematics.", cn: "她教授学生数学。" } },
+      { word: "obstruct", phonetic: "/əbˈstrʌkt/", meaning: "阻碍；阻塞", breakdown: "<span class='root-highlight'>ob</span>（反对）+ <span class='root-highlight'>struct</span>（建造）= 建造障碍物", example: { en: "The fallen tree obstructed the road.", cn: "倒下的树阻塞了道路。" } },
+      { word: "reconstruct", phonetic: "/ˌriːkənˈstrʌkt/", meaning: "重建；改造", breakdown: "<span class='root-highlight'>re</span>（再）+ <span class='root-highlight'>con</span>（一起）+ <span class='root-highlight'>struct</span>（建造）= 重新建造", example: { en: "They will reconstruct the historic building.", cn: "他们将重建这座历史建筑。" } },
+      { word: "instrument", phonetic: "/ˈɪnstrəmənt/", meaning: "乐器；工具；仪器", breakdown: "<span class='root-highlight'>in</span>（向内）+ <span class='root-highlight'>stru</span>（建造）+ <span class='root-highlight'>ment</span> = 建造出来的工具", example: { en: "She plays three musical instruments.", cn: "她会演奏三种乐器。" } }
+    ]
+  }
+];
+
+// ==================== 状态管理 ====================
+let currentFilter = 'all';
+let currentAccent = 'en-US';
+let searchQuery = '';
+
+// 从 localStorage 读取学习进度
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('etymologyProgress');
+    if (saved) {
+      const progress = JSON.parse(saved);
+      rootsData.forEach(root => {
+        if (progress[root.root] !== undefined) {
+          root.status = progress[root.root];
+        } else {
+          root.status = 'unstarted';
+        }
+      });
+    } else {
+      rootsData.forEach(root => root.status = 'unstarted');
+    }
+  } catch (e) {
+    rootsData.forEach(root => root.status = 'unstarted');
+  }
+}
+
+function saveProgress() {
+  const progress = {};
+  rootsData.forEach(root => {
+    progress[root.root] = root.status;
+  });
+  localStorage.setItem('etymologyProgress', JSON.stringify(progress));
+}
+
+function updateProgress() {
+  const total = rootsData.length;
+  const learned = rootsData.filter(r => r.status === 'learned').length;
+  const reviewing = rootsData.filter(r => r.status === 'reviewing').length;
+  const unstarted = rootsData.filter(r => r.status === 'unstarted').length;
+  const percentage = Math.round((learned / total) * 100);
+
+  document.getElementById('progressValue').textContent = percentage + '%';
+  document.getElementById('progressFill').style.width = percentage + '%';
+  document.getElementById('statLearned').textContent = `已学习: ${learned}`;
+  document.getElementById('statReviewing').textContent = `复习中: ${reviewing}`;
+  document.getElementById('statUnstarted').textContent = `未开始: ${unstarted}`;
+}
+
+// ==================== 发音 ====================
+function speak(text) {
+  if (!window.speechSynthesis) {
+    alert('您的浏览器不支持语音合成');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = currentAccent;
+  utterance.rate = 0.9;
+  window.speechSynthesis.speak(utterance);
+}
+
+function setAccent(accent) {
+  currentAccent = accent;
+  document.querySelectorAll('.accent-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.accent === accent);
+  });
+  localStorage.setItem('etymologyAccent', accent);
+}
+
+// ==================== 状态切换 ====================
+function cycleStatus(rootName, event) {
+  event.stopPropagation();
+  const root = rootsData.find(r => r.root === rootName);
+  if (!root) return;
+
+  const statusOrder = ['unstarted', 'reviewing', 'learned'];
+  const currentIndex = statusOrder.indexOf(root.status);
+  root.status = statusOrder[(currentIndex + 1) % statusOrder.length];
+
+  saveProgress();
+  updateProgress();
+  renderCards();
+}
+
+// ==================== 搜索与筛选 ====================
+function handleSearch() {
+  searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+  renderCards();
+}
+
+function setFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === filter);
+  });
+  renderCards();
+}
+
+function shouldShowCard(root) {
+  // 筛选条件
+  if (currentFilter !== 'all' && root.status !== currentFilter) {
+    return false;
+  }
+
+  // 搜索条件
+  if (searchQuery) {
+    const inRoot = root.root.toLowerCase().includes(searchQuery);
+    const inMeaning = root.meaning.includes(searchQuery);
+    const inDerivatives = root.derivatives.some(d =>
+      d.word.toLowerCase().includes(searchQuery) ||
+      d.meaning.includes(searchQuery)
+    );
+    return inRoot || inMeaning || inDerivatives;
+  }
+
+  return true;
+}
+
+// ==================== 渲染 ====================
+function getStatusIcon(status) {
+  if (status === 'learned') return '✓';
+  if (status === 'reviewing') return '↻';
+  return '○';
+}
+
+function renderCards() {
+  const container = document.getElementById('cardsContainer');
+  const visibleRoots = rootsData.filter(shouldShowCard);
+
+  if (visibleRoots.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">🔍</div>
+        <p>没有找到匹配的词根</p>
+        <p style="font-size: 0.85rem; margin-top: 8px;">试试其他搜索词或筛选条件</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = visibleRoots.map(root => `
+    <div class="root-card" data-root="${root.root}">
+      <div class="root-header" onclick="toggleCard('${root.root}')">
+        <div class="root-status status-${root.status}" onclick="cycleStatus('${root.root}', event)">
+          ${getStatusIcon(root.status)}
+        </div>
+        <div class="root-info">
+          <div class="root-name-row">
+            <span class="root-name">${root.root}</span>
+            <span class="root-phonetic">${root.phonetic}</span>
+            <button class="speak-btn" onclick="speak('${root.root.split(' / ')[0]}')" title="播放词根发音">🔊</button>
+          </div>
+          <div class="root-meaning">${root.meaning}</div>
+          <div class="root-origin">${root.origin}</div>
+        </div>
+        <div class="root-toggle">▼</div>
+      </div>
+      <div class="root-content">
+        <div class="root-content-inner">
+          <div class="memory-tip">
+            <span class="memory-tip-label">💡 记忆口诀:</span>${root.memoryTip}
+          </div>
+          <div class="derivatives-title">派生词 (${root.derivatives.length})</div>
+          ${root.derivatives.map(d => `
+            <div class="derivative">
+              <div class="derivative-header">
+                <span class="derivative-word">${d.word}</span>
+                <span class="derivative-phonetic">${d.phonetic}</span>
+                <button class="speak-btn" onclick="speak('${d.word}')" title="播放发音">🔊</button>
+              </div>
+              <div class="derivative-meaning">${d.meaning}</div>
+              <div class="derivative-breakdown">${d.breakdown}</div>
+              <div class="derivative-example">
+                <div class="derivative-example-en">${d.example.en}</div>
+                <div class="derivative-example-cn">${d.example.cn}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(rootName) {
+  const card = document.querySelector(`.root-card[data-root="${rootName}"]`);
+  if (card) {
+    card.classList.toggle('expanded');
+  }
+}
+
+// ==================== 欢迎引导 ====================
+function dismissWelcome() {
+  document.getElementById('welcomeModal').classList.remove('show');
+  localStorage.setItem('etymologyWelcomeShown', 'true');
+}
+
+function checkWelcome() {
+  const shown = localStorage.getItem('etymologyWelcomeShown');
+  if (!shown) {
+    setTimeout(() => {
+      document.getElementById('welcomeModal').classList.add('show');
+    }, 300);
+  }
+}
+
+// ==================== 初始化 ====================
+function init() {
+  // 加载发音偏好
+  const savedAccent = localStorage.getItem('etymologyAccent');
+  if (savedAccent) {
+    setAccent(savedAccent);
+  }
+
+  // 加载学习进度
+  loadProgress();
+  updateProgress();
+  renderCards();
+  checkWelcome();
+}
+
+// 启动
+init();
+</script>
+</body>
+</html>
